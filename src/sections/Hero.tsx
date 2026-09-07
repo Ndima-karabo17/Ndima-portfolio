@@ -4,7 +4,7 @@ import Profile from "../assets/images/profile.jpeg";
 import { fadeInUp } from "../animations/variants";
 import { motion } from "framer-motion";
 import { TypeAnimation } from "react-type-animation";
-import cv from "../assets/documents/Ndima_Mhangwani_CV.pdf";
+import cv from "../assets/documents/Mhangwani_Ndima_CV.pdf";
 
 const Hero = () => {
   return (
