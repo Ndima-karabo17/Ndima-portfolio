@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { HiMenu, HiX } from "react-icons/hi";
-import cv from "../../assets/documents/Mhangwani_Ndima_CV.pdf"
+import cv from "../../assets/documents/MHANGWANI_NDIMA_KARABO__Resume.pdf"
 const links = [
   { name: "About", href: "#about" },
   { name: "Skills", href: "#skills" },
@@ -39,7 +39,7 @@ const Navbar = () => {
 
           <a
             href={cv}
-            download="Ndima_Mhangwani_CV.pdf"
+            download="MHANGWANI_NDIMA_KARABO__Resume.pdf"
              target="_blank"
               rel="noopener noreferrer"
             className="rounded-lg bg-violet-600 px-5 py-2 font-medium text-white transition hover:bg-violet-700"
@@ -75,7 +75,7 @@ const Navbar = () => {
           
  <a
             href={cv}
-            download="Ndima_Mhangwani_CV.pdf"
+            download="MHANGWANI_NDIMA_KARABO__Resume.pdf"
              target="_blank"
               rel="noopener noreferrer"
             className="rounded-lg bg-violet-600 px-5 py-2 font-medium text-white transition hover:bg-violet-700"
