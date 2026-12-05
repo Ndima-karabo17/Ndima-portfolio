@@ -1,4 +1,4 @@
-import cv from "../assets/documents/Mhangwani_Ndima_cv.pdf";
+import cv from "../assets/documents/Mhangwani_Ndima_CV.pdf";
 
 export const profile = {
   name: "Mhangwani Ndima",
