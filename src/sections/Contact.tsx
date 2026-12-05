@@ -26,7 +26,7 @@ const Contact = () => {
     setError("");
 
     try {
-      // Simulate sending
+     
       await new Promise((resolve) => setTimeout(resolve, 2000));
 
       setSuccess(
