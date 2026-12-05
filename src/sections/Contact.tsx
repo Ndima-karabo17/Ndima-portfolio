@@ -6,7 +6,7 @@ import {
   FaPhone,
   FaDownload,
 } from "react-icons/fa";
-import cv from "../assets/documents/MHANGWANI_NDIMA_KARABO__Resume.pdf";
+import cv from "../assets/documents/Mhangwani_Ndima_cv.pdf";
 import { useRef, useState } from "react";
 
 const Contact = () => {

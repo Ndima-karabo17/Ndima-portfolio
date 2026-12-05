@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { HiMenu, HiX } from "react-icons/hi";
-import cv from "../../assets/documents/MHANGWANI_NDIMA_KARABO__Resume.pdf"
+import cv from "../../assets/documents/Mhangwani_Ndima_cv.pdf"
 const links = [
   { name: "About", href: "#about" },
   { name: "Skills", href: "#skills" },
