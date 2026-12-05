@@ -1,56 +1,58 @@
-import Button from "../components/ui/Button";
 import SocialLinks from "../components/ui/SocialLinks";
 import Profile from "../assets/images/profile.jpeg";
 import { fadeInUp } from "../animations/variants";
 import { motion } from "framer-motion";
-import { TypeAnimation } from "react-type-animation";
-import cv from "../assets/documents/Mhangwani_Ndima_cv.pdf";
+import { profile } from "../data/profile";
+
+const primaryBtn =
+  "rounded-lg bg-violet-600 px-6 py-3 font-medium text-white transition hover:bg-violet-700";
+const secondaryBtn =
+  "rounded-lg border border-slate-700 px-6 py-3 font-medium text-slate-200 transition hover:border-violet-500 hover:text-violet-300";
 
 const Hero = () => {
+  const [firstName, ...rest] = profile.name.split(" ");
+
   return (
-    <section id="home" className="min-h-screen flex items-center">
-      <div className="mx-auto max-w-7xl px-6 grid gap-12 md:grid-cols-2 items-center">
+    <section
+      id="home"
+      className="flex min-h-[calc(100vh-5rem)] items-center"
+    >
+      <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 md:grid-cols-2">
         <motion.div variants={fadeInUp} initial="hidden" animate="visible">
-          <p className="text-violet-400 font-medium">Hello, I'm</p>
+          <p className="font-medium text-violet-400">Hi, I'm</p>
 
           <h1 className="mt-4 text-5xl font-extrabold md:text-7xl">
-            Mhangwani Ndima <br /> Karabo
+            {firstName} <br /> {rest.join(" ")}
           </h1>
 
-          <TypeAnimation
-            sequence={[
-              "A Software Developer",
-              2000,
-              "A React Developer",
-              2000,
-              "A Full Stack Developer",
-              2000,
-              "A Computer Science Graduate",
-              2000,
-            ]}
-            speed={50}
-            repeat={Infinity}
-          />
+          <p className="mt-4 text-2xl font-semibold text-violet-400 md:text-3xl">
+            {profile.role}
+          </p>
+          <p className="mt-1 text-slate-300">{profile.stack}</p>
 
           <p className="mt-6 max-w-xl text-lg text-slate-400">
-            Computer Science graduate passionate about building modern web and
-            mobile applications using React, TypeScript, Node.js, Java, C#, and
-            SQL.
+            {profile.summary}
+          </p>
+
+          <p className="mt-3 text-sm text-slate-500">
+            Open to {profile.openTo} · {profile.location}
           </p>
 
           <div className="mt-8 flex flex-wrap gap-4">
-            <Button href="#projects">View Projects</Button>
-
-            <Button  variant="secondary">
-              <a
-                href={cv}
-                download="Ndima_Mhangwani_CV.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Download CV
-              </a>
-            </Button>
+            <a href="#projects" className={primaryBtn}>
+              View Projects
+            </a>
+            <a
+              href={profile.cv}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={secondaryBtn}
+            >
+              Download CV
+            </a>
+            <a href="#contact" className={secondaryBtn}>
+              Contact Me
+            </a>
           </div>
 
           <div className="mt-8">
@@ -61,8 +63,10 @@ const Hero = () => {
         <div className="flex justify-center">
           <img
             src={Profile}
-            alt="Ndima's Profile"
-            className="h-80 w-80 rounded-full object-cover"
+            alt={`Portrait of ${profile.name}`}
+            width={320}
+            height={320}
+            className="h-64 w-64 rounded-full object-cover md:h-80 md:w-80"
           />
         </div>
       </div>

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { HiMenu, HiX } from "react-icons/hi";
-import cv from "../../assets/documents/Mhangwani_Ndima_cv.pdf"
+import { profile } from "../../data/profile";
+
 const links = [
   { name: "About", href: "#about" },
   { name: "Skills", href: "#skills" },
@@ -8,21 +9,34 @@ const links = [
   { name: "Contact", href: "#contact" },
 ];
 
+const ResumeButton = ({ className = "" }: { className?: string }) => (
+  <a
+    href={profile.cv}
+    target="_blank"
+    rel="noopener noreferrer"
+    className={`rounded-lg bg-violet-600 px-5 py-2 text-center font-medium text-white transition hover:bg-violet-700 ${className}`}
+  >
+    Resume
+  </a>
+);
+
 const Navbar = () => {
   const [open, setOpen] = useState(false);
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 border-b border-slate-800 bg-slate-950/80 backdrop-blur">
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-        {/* Logo */}
+      <nav
+        aria-label="Main"
+        className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4"
+      >
         <a
           href="#home"
           className="text-2xl font-bold tracking-wide text-violet-500"
         >
-          Mhangwani NK
+          {profile.name}
         </a>
 
-        {/* Desktop Menu */}
+        {/* Desktop menu */}
         <ul className="hidden items-center gap-8 md:flex">
           {links.map((link) => (
             <li key={link.name}>
@@ -34,23 +48,17 @@ const Navbar = () => {
               </a>
             </li>
           ))}
-
-         
-
-          <a
-            href={cv}
-            download="MHANGWANI_NDIMA_KARABO__Resume.pdf"
-             target="_blank"
-              rel="noopener noreferrer"
-            className="rounded-lg bg-violet-600 px-5 py-2 font-medium text-white transition hover:bg-violet-700"
-            
-          >
-            Resume
-          </a>
+          <li>
+            <ResumeButton />
+          </li>
         </ul>
 
-        {/* Mobile Button */}
+        {/* Mobile button */}
         <button
+          type="button"
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          aria-controls="mobile-menu"
           className="text-3xl text-white md:hidden"
           onClick={() => setOpen(!open)}
         >
@@ -58,9 +66,12 @@ const Navbar = () => {
         </button>
       </nav>
 
-      {/* Mobile Menu */}
+      {/* Mobile menu */}
       {open && (
-        <div className="border-t border-slate-800 bg-slate-950 md:hidden">
+        <div
+          id="mobile-menu"
+          className="border-t border-slate-800 bg-slate-950 md:hidden"
+        >
           {links.map((link) => (
             <a
               key={link.name}
@@ -71,19 +82,9 @@ const Navbar = () => {
               {link.name}
             </a>
           ))}
-
-          
- <a
-            href={cv}
-            download="MHANGWANI_NDIMA_KARABO__Resume.pdf"
-             target="_blank"
-              rel="noopener noreferrer"
-            className="rounded-lg bg-violet-600 px-5 py-2 font-medium text-white transition hover:bg-violet-700"
-            
-          >
-            Resume
-          </a>
-        
+          <div className="p-6">
+            <ResumeButton className="block" />
+          </div>
         </div>
       )}
     </header>
