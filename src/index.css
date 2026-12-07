@@ -1,5 +1,61 @@
 @import "tailwindcss";
 
+/* Lets you also write dark:... classes if you ever want to */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------- Light theme (default) ---------- */
+:root {
+  color-scheme: light;
+  --c-page: #ffffff;
+  --c-alt: #f8fafc;
+  --c-card: #ffffff;
+  --c-raised: #ffffff;
+  --c-fg: #0f172a;
+  --c-muted: #475569;
+  --c-subtle: #64748b;
+  --c-line: #e2e8f0;
+  --c-accent: #4f46e5;
+  --c-accent-hover: #4338ca;
+  --c-accent-text: #4338ca;
+  --c-accent-soft: #eef2ff;
+  --c-accent-soft-text: #4338ca;
+}
+
+/* ---------- Dark theme (your original look) ---------- */
+.dark {
+  color-scheme: dark;
+  --c-page: #020617;
+  --c-alt: #0f172a;
+  --c-card: #020617;
+  --c-raised: #1e293b;
+  --c-fg: #f8fafc;
+  --c-muted: #94a3b8;
+  --c-subtle: #64748b;
+  --c-line: #1e293b;
+  --c-accent: #7c3aed;
+  --c-accent-hover: #6d28d9;
+  --c-accent-text: #a78bfa;
+  --c-accent-soft: rgba(124, 58, 237, 0.2);
+  --c-accent-soft-text: #c4b5fd;
+}
+
+/* Tailwind class names: bg-page, bg-alt, text-fg, text-muted, border-line, ... */
+@theme inline {
+  --color-page: var(--c-page);
+  --color-alt: var(--c-alt);
+  --color-card: var(--c-card);
+  --color-raised: var(--c-raised);
+  --color-fg: var(--c-fg);
+  --color-muted: var(--c-muted);
+  --color-subtle: var(--c-subtle);
+  --color-line: var(--c-line);
+  --color-accent: var(--c-accent);
+  --color-accent-hover: var(--c-accent-hover);
+  --color-accent-text: var(--c-accent-text);
+  --color-accent-soft: var(--c-accent-soft);
+  --color-accent-soft-text: var(--c-accent-soft-text);
+}
+
 html {
   scroll-behavior: smooth;
   /* Stops anchor links from scrolling underneath the fixed navbar */
@@ -16,4 +72,6 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
+  background-color: var(--c-page);
+  color: var(--c-fg);
 }

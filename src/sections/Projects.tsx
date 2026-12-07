@@ -3,12 +3,12 @@ import { projects } from "../data/projects";
 
 const Projects = () => {
   return (
-    <section id="projects" className="bg-slate-900 py-24 text-white">
+    <section id="projects" className="bg-alt py-24 text-fg">
       <div className="mx-auto max-w-7xl px-6">
         <div className="mb-16 text-center">
           <h2 className="text-4xl font-bold">Featured Projects</h2>
 
-          <p className="mt-4 text-slate-400">
+          <p className="mt-4 text-muted">
             Open the code or try the live demo for each one.
           </p>
         </div>
@@ -17,7 +17,7 @@ const Projects = () => {
           {projects.map((project) => (
             <article
               key={project.id}
-              className="flex flex-col overflow-hidden rounded-2xl border border-slate-800 bg-slate-950 transition hover:-translate-y-2 hover:border-violet-500"
+              className="flex flex-col overflow-hidden rounded-2xl border border-line bg-card shadow-sm transition hover:-translate-y-2 hover:border-accent hover:shadow-lg"
             >
               <img
                 src={project.image}
@@ -29,13 +29,13 @@ const Projects = () => {
               <div className="flex flex-1 flex-col p-6">
                 <h3 className="text-2xl font-semibold">{project.title}</h3>
 
-                <p className="mt-4 text-slate-400">{project.description}</p>
+                <p className="mt-4 text-muted">{project.description}</p>
 
                 <div className="mt-6 flex flex-wrap gap-2">
                   {project.technologies.map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-full bg-violet-600/20 px-3 py-1 text-sm text-violet-300"
+                      className="rounded-full bg-accent-soft px-3 py-1 text-sm text-accent-soft-text"
                     >
                       {tech}
                     </span>
@@ -49,7 +49,7 @@ const Projects = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`${project.title} source code on GitHub`}
-                      className="flex items-center gap-2 rounded-lg bg-slate-800 px-4 py-2 transition hover:bg-slate-700"
+                      className="flex items-center gap-2 rounded-lg border border-line bg-raised px-4 py-2 text-fg transition hover:border-accent"
                     >
                       <FaGithub aria-hidden="true" />
                       GitHub
@@ -62,7 +62,7 @@ const Projects = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`${project.title} live demo`}
-                      className="flex items-center gap-2 rounded-lg bg-violet-600 px-4 py-2 transition hover:bg-violet-700"
+                      className="flex items-center gap-2 rounded-lg bg-accent px-4 py-2 text-white transition hover:bg-accent-hover"
                     >
                       <FaExternalLinkAlt aria-hidden="true" />
                       Demo

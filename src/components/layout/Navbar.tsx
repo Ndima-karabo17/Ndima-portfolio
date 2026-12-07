@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { HiMenu, HiX } from "react-icons/hi";
 import { profile } from "../../data/profile";
+import ThemeToggle from "../ui/ThemeToggle";
 
 const links = [
   { name: "About", href: "#about" },
@@ -14,7 +15,7 @@ const ResumeButton = ({ className = "" }: { className?: string }) => (
     href={profile.cv}
     target="_blank"
     rel="noopener noreferrer"
-    className={`rounded-lg bg-violet-600 px-5 py-2 text-center font-medium text-white transition hover:bg-violet-700 ${className}`}
+    className={`rounded-lg bg-accent px-5 py-2 text-center font-medium text-white transition hover:bg-accent-hover ${className}`}
   >
     Resume
   </a>
@@ -24,59 +25,63 @@ const Navbar = () => {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 border-b border-slate-800 bg-slate-950/80 backdrop-blur">
+    <header className="fixed top-0 left-0 right-0 z-50 border-b border-line bg-page/80 backdrop-blur">
       <nav
         aria-label="Main"
         className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4"
       >
         <a
           href="#home"
-          className="text-2xl font-bold tracking-wide text-violet-500"
+          className="text-2xl font-bold tracking-wide text-accent-text"
         >
           {profile.name}
         </a>
 
-        {/* Desktop menu */}
-        <ul className="hidden items-center gap-8 md:flex">
-          {links.map((link) => (
-            <li key={link.name}>
-              <a
-                href={link.href}
-                className="text-slate-300 transition hover:text-violet-400"
-              >
-                {link.name}
-              </a>
+        <div className="flex items-center gap-4">
+          {/* Desktop menu */}
+          <ul className="hidden items-center gap-8 md:flex">
+            {links.map((link) => (
+              <li key={link.name}>
+                <a
+                  href={link.href}
+                  className="text-muted transition hover:text-accent-text"
+                >
+                  {link.name}
+                </a>
+              </li>
+            ))}
+            <li>
+              <ResumeButton />
             </li>
-          ))}
-          <li>
-            <ResumeButton />
-          </li>
-        </ul>
+          </ul>
 
-        {/* Mobile button */}
-        <button
-          type="button"
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
-          aria-controls="mobile-menu"
-          className="text-3xl text-white md:hidden"
-          onClick={() => setOpen(!open)}
-        >
-          {open ? <HiX /> : <HiMenu />}
-        </button>
+          <ThemeToggle />
+
+          {/* Mobile button */}
+          <button
+            type="button"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            className="text-3xl text-fg md:hidden"
+            onClick={() => setOpen(!open)}
+          >
+            {open ? <HiX /> : <HiMenu />}
+          </button>
+        </div>
       </nav>
 
       {/* Mobile menu */}
       {open && (
         <div
           id="mobile-menu"
-          className="border-t border-slate-800 bg-slate-950 md:hidden"
+          className="border-t border-line bg-page md:hidden"
         >
           {links.map((link) => (
             <a
               key={link.name}
               href={link.href}
-              className="block px-6 py-4 text-slate-300 hover:bg-slate-900"
+              className="block px-6 py-4 text-muted hover:bg-alt"
               onClick={() => setOpen(false)}
             >
               {link.name}

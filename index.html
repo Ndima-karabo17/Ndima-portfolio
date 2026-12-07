@@ -14,8 +14,16 @@
       content="Projects, skills and CV of Mhangwani Ndima, a React and Node.js developer."
     />
     <meta property="og:type" content="website" />
-    <meta name="theme-color" content="#020617" />
+    <meta name="theme-color" content="#ffffff" />
     <link rel="icon" href="/favicon.svg" />
+    <!-- Applies the saved theme before the page paints, so there is no flash -->
+    <script>
+      try {
+        if (localStorage.getItem("theme") === "dark") {
+          document.documentElement.classList.add("dark");
+        }
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

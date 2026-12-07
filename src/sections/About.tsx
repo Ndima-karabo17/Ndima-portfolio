@@ -17,17 +17,17 @@ const About = () => {
   ];
 
   return (
-    <section id="about" className="bg-slate-900 py-24 text-white">
+    <section id="about" className="bg-alt py-24 text-fg">
       <div className="mx-auto max-w-7xl px-6">
         {/* Heading */}
         <div className="mb-16 text-center">
           <h2 className="text-4xl font-bold">About Me</h2>
 
-          <p className="mx-auto mt-6 max-w-3xl text-lg text-slate-400">
+          <p className="mx-auto mt-6 max-w-3xl text-lg text-muted">
             I'm a Computer Science graduate currently completing an advanced
             diploma, passionate about building modern web and mobile
-            applications. I enjoy solving problems, learning new
-            technologies, and creating software that improves people's lives.
+            applications. I enjoy solving problems, learning new technologies,
+            and creating software that improves people's lives.
           </p>
         </div>
 
@@ -36,7 +36,7 @@ const About = () => {
           <div>
             <h3 className="mb-6 text-2xl font-semibold">Who I Am</h3>
 
-            <p className="mb-6 text-slate-400">
+            <p className="mb-6 text-muted">
               I specialize in developing responsive web and mobile applications
               using modern technologies including React, TypeScript, Node.js,
               Java, C#, SQL, and ASP.NET.
@@ -45,7 +45,10 @@ const About = () => {
             <ul className="space-y-4">
               {highlights.map((item) => (
                 <li key={item} className="flex items-center gap-3">
-                  <span aria-hidden="true" className="text-xl text-violet-400">
+                  <span
+                    aria-hidden="true"
+                    className="text-xl text-accent-text"
+                  >
                     ✓
                   </span>
                   <span>{item}</span>
@@ -59,12 +62,12 @@ const About = () => {
             {stats.map((stat) => (
               <div
                 key={stat.label}
-                className="rounded-xl bg-slate-800 p-8 text-center"
+                className="rounded-xl border border-line bg-raised p-8 text-center shadow-sm"
               >
-                <p className="text-4xl font-bold text-violet-400">
+                <p className="text-4xl font-bold text-accent-text">
                   {stat.value}
                 </p>
-                <p className="mt-2 text-slate-400">{stat.label}</p>
+                <p className="mt-2 text-muted">{stat.label}</p>
               </div>
             ))}
           </div>

@@ -5,9 +5,9 @@ import { motion } from "framer-motion";
 import { profile } from "../data/profile";
 
 const primaryBtn =
-  "rounded-lg bg-violet-600 px-6 py-3 font-medium text-white transition hover:bg-violet-700";
+  "rounded-lg bg-accent px-6 py-3 font-medium text-white transition hover:bg-accent-hover";
 const secondaryBtn =
-  "rounded-lg border border-slate-700 px-6 py-3 font-medium text-slate-200 transition hover:border-violet-500 hover:text-violet-300";
+  "rounded-lg border border-line px-6 py-3 font-medium text-fg transition hover:border-accent hover:text-accent-text";
 
 const Hero = () => {
   const [firstName, ...rest] = profile.name.split(" ");
@@ -19,22 +19,20 @@ const Hero = () => {
     >
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 md:grid-cols-2">
         <motion.div variants={fadeInUp} initial="hidden" animate="visible">
-          <p className="font-medium text-violet-400">Hi, I'm</p>
+          <p className="font-medium text-accent-text">Hi, I'm</p>
 
-          <h1 className="mt-4 text-5xl font-extrabold md:text-7xl">
+          <h1 className="mt-4 text-5xl font-extrabold text-fg md:text-7xl">
             {firstName} <br /> {rest.join(" ")}
           </h1>
 
-          <p className="mt-4 text-2xl font-semibold text-violet-400 md:text-3xl">
+          <p className="mt-4 text-2xl font-semibold text-accent-text md:text-3xl">
             {profile.role}
           </p>
-          <p className="mt-1 text-slate-300">{profile.stack}</p>
+          <p className="mt-1 text-fg">{profile.stack}</p>
 
-          <p className="mt-6 max-w-xl text-lg text-slate-400">
-            {profile.summary}
-          </p>
+          <p className="mt-6 max-w-xl text-lg text-muted">{profile.summary}</p>
 
-          <p className="mt-3 text-sm text-slate-500">
+          <p className="mt-3 text-sm text-subtle">
             Open to {profile.openTo} · {profile.location}
           </p>
 
@@ -66,7 +64,7 @@ const Hero = () => {
             alt={`Portrait of ${profile.name}`}
             width={320}
             height={320}
-            className="h-64 w-64 rounded-full object-cover md:h-80 md:w-80"
+            className="h-64 w-64 rounded-full object-cover ring-4 ring-accent-soft md:h-80 md:w-80"
           />
         </div>
       </div>
