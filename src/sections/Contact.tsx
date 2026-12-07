@@ -90,7 +90,7 @@ const Contact = () => {
               <div className="flex items-center gap-4">
                 <FaMapMarkerAlt className="text-xl text-violet-400" />
 
-                <span>Limpopo, South Africa</span>
+                <span>Johannesburg, Gauteng, South Africa</span>
               </div>
             </div>
 
